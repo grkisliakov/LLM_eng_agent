@@ -20,7 +20,8 @@ local-agent/
 ├── requirements.txt
 ├── docs/
 │   ├── rag_intro.txt     # учебный текст про RAG
-│   └── langchain_agents.txt  # учебный текст про агентов и инструменты LangChain
+│   ├── langchain_agents.txt  # учебный текст про агентов и инструменты LangChain
+│   └── langfuse_tracing.png  # скриншот трейса в Langfuse
 ├── rag.py                # загрузка docs, чанкинг, Chroma, search(query, k=3)
 ├── tools.py              # calculator, get_current_datetime, rag_search
 ├── agent.py              # агент: модель, память, логирование, Langfuse, CLI и --demo
@@ -84,6 +85,10 @@ ollama pull nomic-embed-text
   ```
 - Langfuse — трейсы запросов и вызовов инструментов в интерфейсе `LANGFUSE_BASE_URL` (раздел Tracing), датасет `local-agent-rag-testset` (раздел Datasets).
   Если ключи `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` не заданы, трейсинг отключается (в лог пишется «Трейсинг Langfuse отключён»), а `make_dataset.py` печатает вопросы датасета локально.
+
+  ![Трейс запуска агента в Langfuse](docs/langfuse_tracing.png)
+
+  На скриншоте — раздел Tracing в Langfuse после демо-запуска (`agent.py --demo`): слева список трейсов, справа открыт трейс запроса «Что такое RAG и зачем нужен векторный поиск?». В дереве трейса видно ход работы агента: вызов локальной модели `ChatOllama`, затем инструмент `rag_search` с аргументом-запросом и найденным фрагментом из `rag_intro.txt`, после чего модель формирует финальный ответ. Так по трейсу видно, какой инструмент выбрал агент и что он вернул.
 
 ## Проверенная строка подключения
 
