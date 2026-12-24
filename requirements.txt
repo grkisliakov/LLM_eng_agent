@@ -1,0 +1,9 @@
+langchain
+langgraph
+langgraph-checkpoint-postgres
+langchain-ollama
+langchain-chroma
+chromadb
+langchain-text-splitters
+langfuse
+python-dotenv
